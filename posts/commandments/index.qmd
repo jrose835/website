@@ -1,0 +1,39 @@
+---
+title: "The commandments of agentic data analysis"
+description: "The rules for how AI needs to operate if we're ever going to trust it with the day-to-day operations of complex data analysis."
+date: 2026-12-03
+image: ../../assets/blog/commandments-moses.jpg
+---
+
+![](../../assets/blog/commandments-moses.jpg){fig-alt="Engraving of Moses holding up a stone tablet of the commandments and pointing toward a stormy sky."}
+
+One of the core philosophies of [Stringency](https://github.com/santangelo-lab/stringency) is that computers and humans work best in tandem, and that the best results come from—not a black box running itself—but from a symbiosis of the AI's skill at logic, writing, and executing large amounts of computer code paired with the human. In my experience, complex data analysis tasks still need a scientist's agency, creativity, expertise, and (most importantly) responsibility. The aim was to design Stringency to turn AI into a safe and reproducible tool that extends our ability as computational scientists. I wanted to create human-AI centaurs as the term has been described,[^centaurs] a tool that lets you (the human) cover more ground in less time, not what others call a reverse centaur[^reverse] where a machine dictates to you what should be done. This is a common problem for AI today, but the key for scientific work was figuring out how to make this process more accurate and reproducible.
+
+[^centaurs]: Fabrizio Dell'Acqua et al., ["Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality"](https://doi.org/10.1287/orsc.2025.21838), *Organization Science* 37 (2026).
+
+[^reverse]: Cory Doctorow, [*The Reverse Centaur's Guide to Life After AI*](https://us.macmillan.com/books/9780374621568/thereversecentaursguidetolifeafterai/) (Farrar, Straus and Giroux, 2026).
+
+Part of this means reimagining what the human role is in computational analysis. In the past being a computational biologist meant playing a mixed role of analyst, software engineer, and scientist. An experiment was designed, data collected, and you wrote and executed the code to first process it and then interpret it. In the Stringency world humans are the directors. Like before they plan the analysis but now you walk through it with the agent. Humans still use their judgment to review or resolve the biggest, most open-ended problems encountered—the kinds of problems AI isn't all that great at yet, or maybe lacks the specific niche expertise for. And if you want to you can inspect every part of the process so it's easy to see what's going on and stay in the loop while the AI drives things forward.
+
+Here the AI's role is to solve the trivial, tedious, yet sometimes subjective problems that come up frequently in complicated data analysis. Operating agents adapt existing code quickly to the quirks of the project or samples that are input into it, they run parameter sweeps and check each choice against the data, and sometimes they also draw on their vast training datasets to propose solutions or interdisciplinary context to problems that the human scientist may not have thought of.
+
+Before I started building Stringency I sat down and created a set of rules. These were the basic commandments of how AI needed to operate if we were ever going to be able to trust it with handling the day-to-day operations of complex data analysis. I used the commandments to guide how the rest of the project was built, so I wanted to share them with you here today. I think of them as a living document. AI is changing so rapidly it's clear some things will need to change along the way, and other things I've adapted myself as I built the Stringency engine based on what I learned in the process.
+
+Still, there is a core truth to many of them that I don't see changing and that I find to be a useful north star for any project.
+
+## The Commandments of Agentic Data Analysis
+
+1. Pre-specify the analysis pipeline in a module path whenever you can, especially on the upstream end of a pipeline.
+2. Extensive documentation and logging is just as important as the answer we get from the data, and now it's easy.
+3. Version control of code (git) along the way helps keep track of where we've been and how we got there.
+4. Do one thing at a time and do it well (with modular skills or methods reused throughout).
+5. Subjective judgments performed by AI are handled and evaluated differently from routine code execution.
+6. Keep the models out of the arithmetic. Anything that can be code is code.
+7. Evaluate model judgment calls. Evidence must exist and numbers must match source files.
+8. Uncertainty is reported and not automatically resolved.
+9. Tests are performed on the pipeline outputs as stage gates while data is processed.
+10. Assertions by AIs are backed by data, not blindly trusted.
+11. A chain of provenance is maintained for all data and figure outputs.
+12. Human judgment is solicited when needed and captured in the log.
+
+In future posts I'll walk through each of these commandments and explain how they are built into Stringency.
